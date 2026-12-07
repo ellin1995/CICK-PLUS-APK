@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kick-plus-provider-bridge
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run start:render
+    healthCheckPath: /health
+    envVars:
+      - key: XTREAM_BASE_URL
+        sync: false
+      - key: XTREAM_USERNAME
+        sync: false
+      - key: XTREAM_PASSWORD
+        sync: false
+      - key: RENDER_PROXY_SECRET
+        sync: false
+      - key: MEDIA_ALLOWED_HOSTS
+        value: ""
+      - key: ALLOW_DOWNLOADS
+        value: "false"
+      - key: ALLOW_INSECURE_PROVIDER_HTTP
+        value: "false"
