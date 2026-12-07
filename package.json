@@ -1,0 +1,60 @@
+{
+  "name": "kick-plus",
+  "version": "1.0.0",
+  "description": "Kick Plus desktop channel streaming app",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "start:render": "node server.mjs",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "android:add": "npm run prepare:web && cap add android",
+    "build:android": "npm run prepare:web && cap sync android && python generate_android_icons.py && cd android && gradlew.bat assembleRelease",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "android:add": "npm run prepare:web && cap add android",
+    "build:android": "npm run prepare:web && cap sync android && python generate_android_icons.py && cd android && gradlew.bat assembleRelease",
+    "build:win": "electron-builder --win",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/browser": "^7.0.5",
+    "@capacitor/core": "^7.4.4",
+    "hls.js": "^1.6.13"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.4",
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.clickplus.app",
+    "productName": "Kick Plus",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "config.js",
+      "main.js",
+      "favicon.ico",
+      "assets/**/*",
+      "node_modules/@capacitor/core/**/*",
+      "node_modules/@capacitor/browser/**/*",
+      "node_modules/hls.js/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "favicon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
